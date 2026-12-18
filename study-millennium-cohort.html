@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-study-id="MCS">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millennium Cohort Study: age-14 gambling questions and data access</title>
+<link rel="canonical" href="https://www.gamblingdatafinder.com/study-millennium-cohort.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=9">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gambling Data Finder">
+<meta property="og:title" content="Millennium Cohort Study: age-14 gambling questions and data access">
+<meta property="og:description" content="Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study.">
+<meta property="og:url" content="https://www.gamblingdatafinder.com/study-millennium-cohort.html">
+<meta property="og:image" content="https://www.gamblingdatafinder.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div id="site-header">
+<!-- build_static:header -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-text">Gambling Data Finder</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('nav-open');this.setAttribute('aria-expanded',this.classList.contains('open'))">
+      <span class="nav-toggle-icon"></span>
+    </button>
+    <nav>
+      <a href="index.html">Home</a><a href="explore.html">Explore</a><a href="visualisations.html">Visualisations</a><a href="measures.html">Measures</a><a href="new-analysis.html">Analysis</a><a href="analysis-ideas.html">Ideas</a><a href="coverage.html">Coverage</a><a href="faq.html">FAQs</a><a href="about.html">About</a>
+      <a href="basket.html" class="nav-basket-link">
+        Basket <span class="basket-badge" id="nav-basket-count"></span>
+      </a>
+    </nav>
+  </div>
+</header>
+<!-- /build_static:header -->
+</div>
+
+<div class="study-hero" id="study-hero">
+  <div class="study-hero-inner">
+    <div class="study-hero-id" id="study-hero-id">MCS</div>
+    <h1 id="study-name">Millennium Cohort Study</h1>
+    <div class="study-hero-badges" id="study-hero-badges"></div>
+    <div class="study-stats" id="study-stats"></div>
+  </div>
+</div>
+
+<div id="main-content" class="study-layout">
+  <div class="study-main">
+    <div class="detail-section" id="study-intro">
+      <p>Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study.</p>
+    </div>
+    <div class="detail-section" id="overview-section" style="display:none">
+      <h2>Overview</h2>
+      <dl class="info-grid" id="overview-grid"></dl>
+    </div>
+
+    <div class="detail-section" id="measures-section" style="display:none">
+      <div class="section-header-row">
+        <h2>Gambling measures <span class="count-pill" id="measures-count"></span></h2>
+        <button class="show-more" id="measures-toggle" aria-expanded="false">Show measures &#9662;</button>
+      </div>
+      <div id="measures-body" style="display:none">
+        <div class="filter-row">
+          <select id="measures-year" aria-label="Filter by year"><option value="">All years</option></select>
+          <select id="measures-construct" aria-label="Filter by construct"><option value="">All constructs</option></select>
+          <input type="text" id="measures-text" placeholder="Filter question wording..." aria-label="Filter question wording">
+        </div>
+        <table class="detail-table" id="measures-table">
+          <thead><tr><th scope="col">Wave / year</th><th scope="col">Item</th><th scope="col">Question / label</th><th scope="col">Construct</th><th scope="col">Measure</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button class="show-more" id="measures-more" style="display:none"></button>
+      </div>
+    </div>
+
+    <div class="detail-section" id="access-section" style="display:none">
+      <h2>Data access</h2>
+      <dl class="info-grid" id="access-grid"></dl>
+    </div>
+
+    <div class="detail-section" id="sources-section" style="display:none">
+      <h2>Sources &amp; documentation</h2>
+      <table class="detail-table" id="sources-table">
+        <thead><tr><th scope="col">Type</th><th scope="col">Title</th><th scope="col">URL</th><th scope="col">Access</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="detail-section" id="questionnaires-section" style="display:none">
+      <h2>Questionnaires</h2>
+      <table class="detail-table" id="questionnaires-table">
+        <thead><tr><th scope="col">Wave / year</th><th scope="col">Age group</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">URL</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="detail-section" id="publications-section" style="display:none">
+      <h2>Publications</h2>
+      <table class="detail-table" id="publications-table">
+        <thead><tr><th scope="col">Title</th><th scope="col">Authors / year</th><th scope="col">Type</th><th scope="col">URL</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="detail-section" id="search-section" style="display:none">
+      <a href="#" id="search-study-link" class="btn btn-primary">Search variables in this study</a>
+    </div>
+  </div>
+
+  <aside class="glance" id="glance" style="display:none">
+    <div class="glance-head">At a glance</div>
+    <div id="glance-body"></div>
+    <a class="glance-cta" id="glance-cta" href="#" target="_blank" style="display:none">Request access &rarr;</a>
+    <a class="glance-compare" id="glance-compare" href="#">Compare this study &rarr;</a>
+  </aside>
+</div>
+
+<div id="site-footer">
+<!-- build_static:footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="faq.html">FAQs</a>
+      <a href="howto.html">How-to guides</a>
+      <a href="coverage.html">Dataset coverage</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="about.html">About the Y-GHRIP data resource</a>
+      <a href="studies.html">All studies and datasets</a>
+      <a href="special-datasets.html">Special datasets</a>
+      <a href="measures.html">Standardised measures</a>
+    </div>
+    <div class="footer-col">
+      <h4>Project</h4>
+      <a href="about.html">Y-GHRIP</a>
+      <a href="about.html#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    Gambling Data Finder &mdash; Youth Gambling Harm Research and Innovation Partnership (Y-GHRIP)<br>
+    Last updated: <span id="footer-date">2026-10-07</span>
+  </div>
+</footer>
+<!-- /build_static:footer -->
+</div>
+
+<script src="app.js?v=9"></script>
+<script>
+const SITE_URL = 'https://www.gamblingdatafinder.com/';
+const SITE_NAME = 'Gambling Data Finder';
+
+// Only these profiles are part of the static HTML search pilot.
+const STUDY_PILOT = {
+  "YPGS": {
+    "path": "study-young-people-and-gambling-survey.html",
+    "title": "Young People and Gambling Survey: questionnaires and data access",
+    "description": "Find questionnaires, gambling measures and data access routes for the Gambling Commission’s school survey of young people in Great Britain."
+  },
+  "MCS": {
+    "path": "study-millennium-cohort.html",
+    "title": "Millennium Cohort Study: age-14 gambling questions and data access",
+    "description": "Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study."
+  }
+};
+
+function studyPilotSpec(studyId) {
+  return Object.prototype.hasOwnProperty.call(STUDY_PILOT, studyId) ? STUDY_PILOT[studyId] : null;
+}
+
+function studyCanonicalUrl(studyId) {
+  const pilot = studyPilotSpec(studyId);
+  return SITE_URL + (pilot ? pilot.path : 'study.html?id=' + encodeURIComponent(studyId));
+}
+
+// Search results show roughly the first 60-65 characters of a title. The brand
+// suffix is kept only when the whole title fits that window; otherwise the
+// dataset name, which carries the words people search for, stands alone rather
+// than being cut short to make room for the suffix. Used for both the document
+// title and og:title so the two never differ.
+function studyTitle(dsName) {
+  const full = dsName + ' | ' + SITE_NAME;
+  return full.length <= 65 ? full : dsName;
+}
+
+// Per-study description built only from fields that exist in datasets.json
+// plus the named measures in study_stats.json. Returns the full text (for the
+// JSON-LD description, where length is not penalised) and a version trimmed to
+// the 120-155 character window that search results display. Empty fields are
+// omitted, never guessed. 'Age focus / population' is free text that carries
+// internal notes, so it is deliberately not used here.
+function studyDescription(ds, studyId, dsName, stats) {
+  const LIMIT = 155, FLOOR = 120;
+  // People search for short acronyms (MCS, ALSPAC); IDs like
+  // SHES_2017_2018_2019_2021 add nothing, so only acronyms are shown.
+  const acronym = /^[A-Z]{2,8}$/.test(studyId) ? ' (' + studyId + ')' : '';
+  const design = ds['Study design'] || '';
+  const country = ds['Country'] || '';
+  // 'Years covered' and 'Age gambling measured' are free text with notes in
+  // brackets or after a semicolon ("2019-2025 (biennial)", "15+; use adult
+  // subgroup as required"). Keep the part before the first note.
+  function core(value) {
+    return String(value || '').replace(/\s*\([^)]*\)/g, '').split(';')[0]
+      .replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
+  }
+  const years = core(ds['Years covered']);
+  const age = ageClause(core(ds['Age gambling measured']));
+  const named = ((stats && stats.named_measures) || []).slice(0, 3);
+  const access = ds['Access difficulty'] ? ds['Access difficulty'] + ' access.' : '';
+
+  // Only a plain age expression ("16+", "11, 14", "14-15, 16-17 and 21-22") is
+  // quoted; word-led values ("About 28", "Midlife/older follow-up") are not.
+  function ageClause(value) {
+    if (/^\d[\d\s,+\/\-\u2013]*(?:and[\d\s,+\/\-\u2013]+)*$/.test(value)) {
+      const several = /[,+\-\u2013]|\band\b/.test(value);
+      return 'at ' + (several ? 'ages ' : 'age ') + value;
+    }
+    if (/^adults?$/i.test(value)) return 'in adults';
+    return '';
+  }
+  function lead(facts) {
+    const list = facts.filter(Boolean).join(', ');
+    // A second colon reads badly when the name already has one
+    // ("Growing Up in Australia: Longitudinal Study...").
+    const sep = /:/.test(dsName + list) ? '. ' : ': ';
+    return dsName + acronym + (list ? sep + list : '') + '.';
+  }
+  function measured(withMeasures) {
+    const using = withMeasures && named.length ? 'using ' + named.join(', ') : '';
+    if (age && using) return 'Gambling measured ' + age + ', ' + using + '.';
+    if (age) return 'Gambling measured ' + age + '.';
+    if (using) return 'Gambling measured ' + using + '.';
+    return '';
+  }
+  function join(parts) { return parts.filter(Boolean).join(' '); }
+
+  const full = join([lead([design, country, years]), measured(true), access]);
+  // The JSON-LD description should also name the topic when a study has no age,
+  // measure or access facts of its own.
+  const fullText = /gambling/i.test(full) ? full : full + ' Gambling variables and data access routes.';
+
+  // Fit the text by dropping whole clauses, never by cutting mid-sentence. The
+  // age, measure and access clauses are what distinguish one study from
+  // another, so the lead is shortened first (design, then years, then country)
+  // and those clauses are given up only when no lead is short enough.
+  const leads = [[design, country, years], [country, years], [country], []];
+  const tails = [
+    [measured(true), access],
+    [measured(false), access],
+    [measured(true)],
+    [measured(false)],
+    [access]
+  ];
+  let short;
+  tails.some(function(tail) {
+    return leads.some(function(facts) {
+      const s = join([lead(facts)].concat(tail));
+      if (s.length <= LIMIT) short = s;
+      return short !== undefined;
+    });
+  });
+  if (short === undefined) {
+    // Nothing factual fits alongside the name: fall back to the name plus as
+    // many lead facts as possible.
+    short = leads.map(lead).find(function(s) { return s.length <= LIMIT; });
+    if (short === undefined) {
+      // Only reachable if the name alone is too long: cut at a word boundary.
+      short = lead([]).slice(0, LIMIT - 1).replace(/\s+\S*$/, '').replace(/[\s,;:.]+$/, '') + '.';
+    }
+  }
+  // Every description should name the topic, and results display best at
+  // 120-155 characters. Pad with a general sentence when the text is short, or
+  // when a study with no age, measure or access facts never says "gambling".
+  // The pads avoid repeating "access" when the access clause is present.
+  if (short.length < FLOOR || !/gambling/i.test(short)) {
+    const pads = /\baccess\b/i.test(short)
+      ? ['Gambling variables, questionnaires and documentation listed.',
+         'Gambling variables and questionnaires listed.',
+         'Gambling variables listed.']
+      : ['Gambling variables, questionnaires and data access routes.',
+         'Gambling variables and data access routes.',
+         'Gambling variables and data access.'];
+    const pad = pads.find(function(p) { return (short + ' ' + p).length <= LIMIT; });
+    if (pad) {
+      short += ' ' + pad;
+    } else if (!/gambling/i.test(short)) {
+      // The lead itself is too long to take a pad: shorten it until one fits.
+      const last = pads[pads.length - 1];
+      const alt = leads.map(lead).find(function(s) { return (s + ' ' + last).length <= LIMIT; });
+      if (alt) short = alt + ' ' + last;
+    }
+  }
+  return { full: fullText, short: short };
+}
+
+// Point the canonical link and the og: tags at this specific study rather than
+// at the shared study.html shell. Creates the tags if the head lacks them.
+function setStudyMeta(ds, studyId, dsName, stats) {
+  const url = studyCanonicalUrl(studyId);
+
+  const pilot = studyPilotSpec(studyId);
+  const desc = pilot ? pilot.description : studyDescription(ds, studyId, dsName, stats).short;
+
+  function setTag(selector, attr, value) {
+    let el = document.head.querySelector(selector);
+    if (!el) {
+      el = document.createElement(selector.startsWith('link') ? 'link' : 'meta');
+      if (selector.startsWith('link')) el.rel = 'canonical';
+      else if (selector.indexOf('property=') > -1) {
+        el.setAttribute('property', selector.match(/property="([^"]+)"/)[1]);
+      } else {
+        el.setAttribute('name', selector.match(/name="([^"]+)"/)[1]);
+      }
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, value);
+  }
+
+  setTag('link[rel="canonical"]', 'href', url);
+  setTag('meta[property="og:url"]', 'content', url);
+  setTag('meta[property="og:title"]', 'content', pilot ? pilot.title : studyTitle(dsName));
+  setTag('meta[property="og:description"]', 'content', desc);
+  setTag('meta[name="description"]', 'content', desc);
+}
+
+// Google Dataset Search reads schema.org/Dataset markup. This catalogue does not
+// host any data, so the markup describes the study and says where it actually
+// lives: url is this landing page, sameAs the study's own site, and
+// conditionsOfAccess records the real access route rather than implying a
+// download. Fields absent from datasets.json are omitted, never guessed.
+function setStudyJsonLd(ds, studyId, dsName, stats) {
+  const url = studyCanonicalUrl(studyId);
+  const raw = ds['Years covered'] || '';
+
+  // "Years covered" is free text: "2006-2011", "2001-02, 2008", "2023-ongoing".
+  // Take the span between the earliest and latest year mentioned rather than
+  // trusting one format, and leave it out entirely if no year is present.
+  let temporal = null;
+  const years = (raw.match(/\b(?:19|20)\d{2}\b/g) || []).map(Number);
+  if (years.length) {
+    const lo = Math.min.apply(null, years), hi = Math.max.apply(null, years);
+    temporal = /ongoing|present|current/i.test(raw) ? lo + '/..'
+             : (lo === hi ? String(lo) : lo + '/' + hi);
+  }
+
+  const keywords = ['gambling', 'gambling participation', 'gambling harm', 'problem gambling']
+    .concat((stats.named_measures || []).slice(0, 8))
+    .concat([ds['Country'], ds['Study design']].filter(Boolean));
+
+  const node = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    '@id': url + '#dataset',
+    name: dsName,
+    alternateName: studyId,
+    identifier: studyId,
+    url: url,
+    description: studyDescription(ds, studyId, dsName, stats).full,
+    keywords: keywords,
+    inLanguage: 'en',
+    isPartOf: { '@type': 'DataCatalog', '@id': SITE_URL + '#catalog' },
+    includedInDataCatalog: {
+      '@type': 'DataCatalog',
+      name: 'Gambling Data Finder',
+      url: SITE_URL
+    },
+    creator: ds['Owner / data controller']
+      ? { '@type': 'Organization', name: ds['Owner / data controller'] } : null,
+    spatialCoverage: ds['Country'] || null,
+    temporalCoverage: temporal,
+    measurementTechnique: ds['Data collection mode'] || null,
+    variableMeasured: (stats.named_measures || []).length
+      ? stats.named_measures : null,
+    conditionsOfAccess: ds['Access type'] || null,
+    sameAs: ds['Dataset/home URL'] || ds['Catalogue URL'] || null
+  };
+  Object.keys(node).forEach(k => { if (node[k] == null) delete node[k]; });
+
+  let el = document.getElementById('study-jsonld');
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'study-jsonld';
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(node, null, 2);
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  // Shared header and footer: static blocks from scripts/build_static.js; mountChrome() renders them only if missing
+  mountChrome('');
+
+  const params = new URLSearchParams(window.location.search);
+  const fixedStudyId = document.documentElement.dataset.studyId;
+  const studyId = fixedStudyId || params.get('id');
+  if (!studyId) {
+    document.getElementById('study-name').textContent = 'No dataset specified';
+    return;
+  }
+
+  // Load data files in parallel (per-study counts come from the small
+  // study_stats.json instead of the multi-MB variables/measures files)
+  const [datasets, sources, questionnaires, access, publications, studyStats] = await Promise.all([
+    fetchJSON('data/datasets.json'),
+    fetchJSON('data/sources.json'),
+    fetchJSON('data/questionnaires.json'),
+    fetchJSON('data/access.json'),
+    fetchJSON('data/publications.json'),
+    fetchJSON('data/study_stats.json'),
+  ]);
+
+  // Find dataset
+  const ds = datasets ? datasets.find(d => d['Dataset_ID'] === studyId) : null;
+  if (!ds) {
+    document.getElementById('study-name').textContent = 'Dataset not found: ' + studyId;
+    return;
+  }
+
+  const dsName = ds['Dataset name'] || studyId;
+
+  // Dynamic title (see studyTitle for the length rule)
+  document.title = studyPilotSpec(studyId)?.title || studyTitle(dsName);
+
+  // The static intro paragraph exists for crawlers and for visits without a
+  // valid id; the per-study sections replace it.
+  const intro = document.getElementById('study-intro');
+  if (intro && !fixedStudyId) intro.remove();
+
+  // Hero: ID badge and name
+  document.getElementById('study-hero-id').textContent = studyId;
+  document.getElementById('study-name').textContent = dsName;
+
+  // Hero: badges for study design, access type, country
+  const badgesEl = document.getElementById('study-hero-badges');
+  if (ds['Study design']) {
+    badgesEl.innerHTML += '<span class="badge badge-other">' + escapeHTML(ds['Study design']) + '</span>';
+  }
+  if (ds['Access type']) {
+    badgesEl.innerHTML += accessBadge(ds['Access type']);
+  }
+  if (ds['Country']) {
+    badgesEl.innerHTML += '<span class="badge badge-meta">' + escapeHTML(ds['Country']) + '</span>';
+  }
+
+  // Per-study counts from precomputed stats
+  const stats = (studyStats && studyStats[studyId]) || { variables: 0, gambling: 0, risk: 0, questionnaires: 0, sources: 0, measures: 0, named_measures: [] };
+
+  // The shared ?id= shell needs per-study tags after the data loads.
+  // Pilot pages have matching tags in the initial HTML; the two old ?id=
+  // URLs stay interactive and point to their pilot counterparts for indexing.
+  setStudyMeta(ds, studyId, dsName, stats);
+  setStudyJsonLd(ds, studyId, dsName, stats);
+  const studyQs = questionnaires ? questionnaires.filter(q => q['Dataset_ID'] === studyId) : [];
+  const studySources = sources ? sources.filter(s => s['Dataset_ID'] === studyId) : [];
+
+  // Stats bar
+  const statsEl = document.getElementById('study-stats');
+  var statItems = [
+    { num: stats.variables, label: 'Variables' },
+    { num: stats.gambling, label: 'Gambling measures' },
+    { num: stats.risk, label: 'Risk / protective' },
+    { num: studyQs.length, label: 'Questionnaires' },
+    { num: studySources.length, label: 'Sources' },
+  ];
+  statItems.forEach(function(s) {
+    var div = document.createElement('div');
+    div.className = 'study-stat';
+    div.innerHTML = '<div class="study-stat-num">' + s.num.toLocaleString() + '</div><div class="study-stat-label">' + s.label + '</div>';
+    statsEl.appendChild(div);
+  });
+
+  // Warning tag if no variables extracted yet
+  if (stats.variables === 0) {
+    var warn = document.createElement('span');
+    warn.className = 'tag tag-warning';
+    warn.style.alignSelf = 'center';
+    warn.textContent = 'No variables extracted yet';
+    statsEl.appendChild(warn);
+  }
+
+  // ---- At-a-glance sidebar ----
+  var studyAccess = access ? access.find(function(a) { return a['Dataset_ID'] === studyId; }) : null;
+
+  var icons = {
+    population: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    age: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    years: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    measures: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    geo: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    access: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    linkage: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    sampling: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    collection: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  };
+
+  function glanceRow(icon, label, valueHTML, sub, small) {
+    return '<div class="glance-row">' +
+      '<div class="glance-icon">' + icons[icon] + '</div>' +
+      '<div><div class="glance-label">' + escapeHTML(label) + '</div>' +
+      '<div class="' + (small ? 'glance-value-sm' : 'glance-value') + '">' + valueHTML + '</div>' +
+      (sub ? '<div class="glance-sub">' + escapeHTML(sub) + '</div>' : '') +
+      '</div></div>';
+  }
+
+  // Named gambling measures -> chips (precomputed in study_stats.json)
+  var named = stats.named_measures || [];
+  var chipsHTML;
+  if (named.length > 0) {
+    chipsHTML = named.slice(0, 6).map(function(n) {
+      return '<span class="measure-chip">' + escapeHTML(n) + '</span>';
+    }).join('');
+  } else {
+    chipsHTML = '<span class="measure-chip none">Bespoke items</span>';
+  }
+
+  var rows = '';
+  if (ds['Population size']) {
+    rows += glanceRow('population', 'Population size', escapeHTML(ds['Population size']), ds['Population size note'] || '');
+  }
+  if (ds['Age gambling measured']) {
+    rows += glanceRow('age', 'Age gambling measured', escapeHTML(ds['Age gambling measured']), '');
+  }
+  if (ds['Years covered']) {
+    rows += glanceRow('years', 'Years covered', escapeHTML(ds['Years covered']), '');
+  }
+  if (ds['Sampling design']) {
+    rows += glanceRow('sampling', 'Sampling design', escapeHTML(ds['Sampling design']), '', true);
+  }
+  if (ds['Data collection mode']) {
+    rows += glanceRow('collection', 'Data collection mode', escapeHTML(ds['Data collection mode']), '', true);
+  }
+  rows += glanceRow('measures', 'Gambling measures', chipsHTML, truncate(ds['Gambling measure summary'] || '', 90));
+  if (ds['Country']) {
+    rows += glanceRow('geo', 'Geographic coverage', escapeHTML(ds['Country']), '');
+  }
+  var accessValue = (studyAccess && studyAccess['Access route']) || ds['Access difficulty'] || ds['Access type'] || '';
+  if (accessValue) {
+    rows += glanceRow('access', 'Access method', escapeHTML(accessValue), (studyAccess && studyAccess['Cost/fee']) || '');
+  }
+  if (ds['Linkage']) {
+    rows += glanceRow('linkage', 'Linkage', escapeHTML(ds['Linkage']), '', true);
+  }
+
+  if (rows) {
+    document.getElementById('glance-body').innerHTML = rows;
+    document.getElementById('glance').style.display = '';
+    var ctaUrl = makeURL((studyAccess && studyAccess['Access request URL']) || ds['Access request URL'] || '');
+    if (ctaUrl) {
+      var cta = document.getElementById('glance-cta');
+      cta.href = ctaUrl;
+      cta.style.display = '';
+    }
+  }
+
+  // ---- Overview section ----
+  var overviewFields = [
+    ['Country', 'Country'],
+    ['Study design', 'Study design'],
+    ['Sampling design', 'Sampling design'],
+    ['Data collection mode', 'Data collection mode'],
+    ['Age focus / population', 'Age focus / population'],
+    ['Gambling measure summary', 'Gambling measure summary'],
+    ['Key risk/protective domains', 'Key risk/protective domains confirmed'],
+  ];
+  var grid = document.getElementById('overview-grid');
+  var hasOverview = false;
+  overviewFields.forEach(function(pair) {
+    var label = pair[0], key = pair[1];
+    var val = ds[key];
+    if (val) {
+      grid.innerHTML += '<dt>' + escapeHTML(label) + '</dt><dd>' + escapeHTML(val) + '</dd>';
+      hasOverview = true;
+    }
+  });
+  var homeUrl = makeURL(ds['Dataset/home URL']);
+  if (homeUrl) {
+    grid.innerHTML += '<dt>Homepage</dt><dd><a href="' + escapeHTML(homeUrl) + '" target="_blank" rel="noopener">' + escapeHTML(truncate(homeUrl, 60)) + '</a></dd>';
+    hasOverview = true;
+  }
+  if (hasOverview) document.getElementById('overview-section').style.display = '';
+
+  // ---- Compare link ----
+  document.getElementById('glance-compare').href = 'compare.html?ids=' + encodeURIComponent(studyId);
+
+  // ---- Gambling measures section (data loaded only when expanded) ----
+  if (stats.measures > 0) {
+    document.getElementById('measures-count').textContent = stats.measures.toLocaleString();
+    document.getElementById('measures-section').style.display = '';
+
+    var measuresLoaded = false;
+    var showAllMeasures = false;
+    var allMeasureRows = [];
+    var MEASURES_PAGE = 25;
+    var measuresToggle = document.getElementById('measures-toggle');
+    var measuresBody = document.getElementById('measures-body');
+    var measuresTbody = document.getElementById('measures-table').querySelector('tbody');
+
+    function renderMeasures() {
+      var yr = document.getElementById('measures-year').value;
+      var ct = document.getElementById('measures-construct').value;
+      var tx = document.getElementById('measures-text').value.trim().toLowerCase();
+      var rows = allMeasureRows.filter(function(m) {
+        if (yr && (m['Wave / year'] || '') !== yr) return false;
+        if (ct && (m['Construct category'] || '') !== ct) return false;
+        if (tx && (m['Variable label or exact question'] || '').toLowerCase().indexOf(tx) === -1) return false;
+        return true;
+      });
+      measuresTbody.innerHTML = '';
+      var limit = showAllMeasures ? rows.length : Math.min(rows.length, MEASURES_PAGE);
+      rows.slice(0, limit).forEach(function(m) {
+        var nm = (m['Named measure'] || '').trim();
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + escapeHTML(m['Wave / year'] || '') + '</td>' +
+          '<td>' + escapeHTML(m['Variable/item ID'] || '') + '</td>' +
+          '<td>' + escapeHTML(m['Variable label or exact question'] || '') + '</td>' +
+          '<td>' + (m['Construct category'] ? '<span class="cat-tag">' + escapeHTML(m['Construct category']) + '</span>' : '') + '</td>' +
+          '<td>' + (nm && !/^none$/i.test(nm) ? '<span class="measure-chip">' + escapeHTML(nm) + '</span>' : '') + '</td>';
+        measuresTbody.appendChild(tr);
+      });
+      if (rows.length === 0) {
+        measuresTbody.innerHTML = '<tr><td colspan="5">No measures match the current filters.</td></tr>';
+      }
+      var more = document.getElementById('measures-more');
+      if (!showAllMeasures && rows.length > MEASURES_PAGE) {
+        more.style.display = '';
+        more.textContent = 'Show all ' + rows.length.toLocaleString() + ' measures ▾';
+      } else {
+        more.style.display = 'none';
+      }
+    }
+
+    measuresToggle.addEventListener('click', async function() {
+      var isOpen = measuresBody.style.display !== 'none';
+      if (isOpen) {
+        measuresBody.style.display = 'none';
+        measuresToggle.innerHTML = 'Show measures &#9662;';
+        measuresToggle.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      measuresBody.style.display = '';
+      measuresToggle.innerHTML = 'Hide measures &#9652;';
+      measuresToggle.setAttribute('aria-expanded', 'true');
+      if (!measuresLoaded) {
+        measuresTbody.innerHTML = '<tr><td colspan="5">Loading measures...</td></tr>';
+        var all = await fetchJSON('data/gambling_measures.json');
+        allMeasureRows = (all || []).filter(function(m) { return m['Dataset_ID'] === studyId; });
+        var years = [], constructs = [];
+        allMeasureRows.forEach(function(m) {
+          var y = m['Wave / year'] || '';
+          if (y && years.indexOf(y) === -1) years.push(y);
+          var c = m['Construct category'] || '';
+          if (c && constructs.indexOf(c) === -1) constructs.push(c);
+        });
+        years.sort();
+        constructs.sort();
+        var ySel = document.getElementById('measures-year');
+        years.forEach(function(y) { var o = document.createElement('option'); o.value = y; o.textContent = y; ySel.appendChild(o); });
+        var cSel = document.getElementById('measures-construct');
+        constructs.forEach(function(c) { var o = document.createElement('option'); o.value = c; o.textContent = c; cSel.appendChild(o); });
+        measuresLoaded = true;
+        renderMeasures();
+      }
+    });
+    document.getElementById('measures-year').addEventListener('change', renderMeasures);
+    document.getElementById('measures-construct').addEventListener('change', renderMeasures);
+    document.getElementById('measures-text').addEventListener('input', renderMeasures);
+    document.getElementById('measures-more').addEventListener('click', function() { showAllMeasures = true; renderMeasures(); });
+  }
+
+  // ---- Data access section ----
+  if (studyAccess) {
+    var ag = document.getElementById('access-grid');
+    var accessFields = [
+      ['Access status', 'Access status'],
+      ['Access route', 'Access route'],
+      ['Cost / fee', 'Cost/fee'],
+      ['Ethics / proposal required', 'Ethics/proposal likely?'],
+      ['TRE / secure environment', 'TRE / secure environment'],
+      ['Data format', 'Data format / notes'],
+    ];
+    var hasAccess = false;
+    accessFields.forEach(function(pair) {
+      var label = pair[0], key = pair[1];
+      var val = studyAccess[key];
+      if (val) {
+        ag.innerHTML += '<dt>' + escapeHTML(label) + '</dt><dd>' + escapeHTML(val) + '</dd>';
+        hasAccess = true;
+      }
+    });
+    var accessRaw = studyAccess['Access request URL'] || '';
+    var accessUrl = makeURL(accessRaw);
+    if (accessUrl) {
+      ag.innerHTML += '<dt>Access request</dt><dd><a href="' + escapeHTML(accessUrl) + '" target="_blank" rel="noopener">' + escapeHTML(truncate(accessUrl, 60)) + '</a></dd>';
+      hasAccess = true;
+    } else if (accessRaw && accessRaw !== 'Not yet available') {
+      // Some studies record an instruction ("Contact the X team") rather than a link.
+      ag.innerHTML += '<dt>Access request</dt><dd>' + escapeHTML(accessRaw) + '</dd>';
+      hasAccess = true;
+    }
+    if (hasAccess) document.getElementById('access-section').style.display = '';
+  }
+
+  // ---- Sources & documentation ----
+  if (studySources.length > 0) {
+    var srcTbody = document.getElementById('sources-table').querySelector('tbody');
+    studySources.forEach(function(s) {
+      var url = makeURL(s['URL']);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + escapeHTML(s['Resource type'] || '') + '</td>' +
+        '<td>' + escapeHTML(s['Title / description'] || '') + '</td>' +
+        linkCell(url) +
+        '<td>' + escapeHTML(s['Public or gated'] || '') + '</td>';
+      srcTbody.appendChild(tr);
+    });
+    document.getElementById('sources-section').style.display = '';
+  }
+
+  // ---- Questionnaires ----
+  if (studyQs.length > 0) {
+    var qTbody = document.getElementById('questionnaires-table').querySelector('tbody');
+    studyQs.forEach(function(q) {
+      var url = makeURL(q['URL']);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + escapeHTML(q['Wave / year'] || '') + '</td>' +
+        '<td>' + escapeHTML(q['Age group'] || '') + '</td>' +
+        '<td>' + escapeHTML(q['Questionnaire / metadata title'] || '') + '</td>' +
+        '<td>' + escapeHTML(q['File type'] || '') + '</td>' +
+        linkCell(url, 50, 'No direct link');
+      qTbody.appendChild(tr);
+    });
+    document.getElementById('questionnaires-section').style.display = '';
+  }
+
+  // ---- Publications ----
+  var studyPubs = publications ? publications.filter(function(p) { return p['Dataset ID'] === studyId; }) : [];
+  if (studyPubs.length > 0) {
+    var pTbody = document.getElementById('publications-table').querySelector('tbody');
+    studyPubs.forEach(function(p) {
+      var url = makeURL(p['URL / DOI']);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + escapeHTML(p['Paper / documentation title'] || '') + '</td>' +
+        '<td>' + escapeHTML(p['Authors / year'] || '') + '</td>' +
+        '<td>' + escapeHTML(p['Source type'] || '') + '</td>' +
+        linkCell(url);
+      pTbody.appendChild(tr);
+    });
+    document.getElementById('publications-section').style.display = '';
+  }
+
+  // ---- Search variables button ----
+  var searchLink = document.getElementById('search-study-link');
+  searchLink.href = 'search.html?dataset=' + encodeURIComponent(studyId);
+  document.getElementById('search-section').style.display = '';
+});
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ee013efc2ffa4631aba10e21f11d9527"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

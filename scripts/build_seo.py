@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 
+from build_study_pilot import pilot_entries
+
 SITE = 'https://www.gamblingdatafinder.com/'
 
 # study.html is the shared shell behind every ?id= URL and has no content of its
@@ -58,12 +60,18 @@ def build_sitemap(repo):
     with open(os.path.join(repo, 'data', 'summary.json'), encoding='utf-8') as fh:
         data_date = json.load(fh)['last_updated']
 
+    with open(os.path.join(repo, 'study.html'), encoding='utf-8') as fh:
+        pilots = pilot_entries(fh.read())
+    pilot_paths = {spec['path'] for spec in pilots.values()}
     entries = [(SITE + loc, git_date(repo, fname, data_date))
-               for loc, fname in collect_pages(repo)]
+               for loc, fname in collect_pages(repo) if fname not in pilot_paths]
 
-    # Study pages change whenever the catalogue does, not when study.html does.
+    # Each study gets one sitemap URL. Only pilot studies use a static path.
     for ds in datasets:
-        entries.append((SITE + 'study.html?id=' + ds['Dataset_ID'], data_date))
+        study_id = ds['Dataset_ID']
+        pilot = pilots.get(study_id)
+        loc = pilot['path'] if pilot else 'study.html?id=' + study_id
+        entries.append((SITE + loc, data_date))
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
