@@ -167,6 +167,19 @@ function studyTitle(dsName) {
   return full.length <= 65 ? full : dsName;
 }
 
+// Search wording pilot: keep the original URLs, page content and social tags.
+function studySearchCopy(studyId) {
+  if (studyId === 'YPGS') return {
+    title: 'Young People and Gambling Survey: questionnaires and data access',
+    description: 'Find questionnaires, gambling measures and data access routes for the Gambling Commission’s school survey of young people in Great Britain.'
+  };
+  if (studyId === 'MCS') return {
+    title: 'Millennium Cohort Study: age-14 gambling questions',
+    description: 'Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study.'
+  };
+  return null;
+}
+
 // Per-study description built only from fields that exist in datasets.json
 // plus the named measures in study_stats.json. Returns the full text (for the
 // JSON-LD description, where length is not penalised) and a version trimmed to
@@ -303,7 +316,8 @@ function setStudyMeta(ds, studyId, dsName, stats) {
   setTag('meta[property="og:url"]', 'content', url);
   setTag('meta[property="og:title"]', 'content', studyTitle(dsName));
   setTag('meta[property="og:description"]', 'content', desc);
-  setTag('meta[name="description"]', 'content', desc);
+  const copy = studySearchCopy(studyId);
+  setTag('meta[name="description"]', 'content', copy ? copy.description : desc);
 }
 
 // Google Dataset Search reads schema.org/Dataset markup. This catalogue does not
@@ -401,7 +415,8 @@ document.addEventListener('DOMContentLoaded', async function() {
   const dsName = ds['Dataset name'] || studyId;
 
   // Dynamic title (see studyTitle for the length rule)
-  document.title = studyTitle(dsName);
+  const copy = studySearchCopy(studyId);
+  document.title = copy ? copy.title : studyTitle(dsName);
 
   // The static intro paragraph exists for crawlers and for visits without a
   // valid id; the per-study sections replace it.
