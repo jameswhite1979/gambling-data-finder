@@ -41,8 +41,6 @@ const PAGES = {
   'measures.html':         ['PGSI'],
   'coverage.html':         ['Gambling measures'],
   'study.html?id=QLS':     ['Quinte', 'Gambling measures'],
-  'study-young-people-and-gambling-survey.html': ['Young People and Gambling Survey', 'Gambling measures'],
-  'study-millennium-cohort.html': ['Millennium Cohort Study', 'Gambling measures'],
   'new-analysis.html':     ['High readiness', 'Compat.'],
   'analysis-ideas.html':   ['studies flagged', 'Candidate question'],
   'compare.html':          [],

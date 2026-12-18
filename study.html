@@ -157,29 +157,6 @@
 const SITE_URL = 'https://www.gamblingdatafinder.com/';
 const SITE_NAME = 'Gambling Data Finder';
 
-// Only these profiles are part of the static HTML search pilot.
-const STUDY_PILOT = {
-  "YPGS": {
-    "path": "study-young-people-and-gambling-survey.html",
-    "title": "Young People and Gambling Survey: questionnaires and data access",
-    "description": "Find questionnaires, gambling measures and data access routes for the Gambling Commission’s school survey of young people in Great Britain."
-  },
-  "MCS": {
-    "path": "study-millennium-cohort.html",
-    "title": "Millennium Cohort Study: age-14 gambling questions and data access",
-    "description": "Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study."
-  }
-};
-
-function studyPilotSpec(studyId) {
-  return Object.prototype.hasOwnProperty.call(STUDY_PILOT, studyId) ? STUDY_PILOT[studyId] : null;
-}
-
-function studyCanonicalUrl(studyId) {
-  const pilot = studyPilotSpec(studyId);
-  return SITE_URL + (pilot ? pilot.path : 'study.html?id=' + encodeURIComponent(studyId));
-}
-
 // Search results show roughly the first 60-65 characters of a title. The brand
 // suffix is kept only when the whole title fits that window; otherwise the
 // dataset name, which carries the words people search for, stands alone rather
@@ -188,6 +165,19 @@ function studyCanonicalUrl(studyId) {
 function studyTitle(dsName) {
   const full = dsName + ' | ' + SITE_NAME;
   return full.length <= 65 ? full : dsName;
+}
+
+// Search wording pilot: keep the original URLs, page content and social tags.
+function studySearchCopy(studyId) {
+  if (studyId === 'YPGS') return {
+    title: 'Young People and Gambling Survey: questionnaires and data access',
+    description: 'Find questionnaires, gambling measures and data access routes for the Gambling Commission’s school survey of young people in Great Britain.'
+  };
+  if (studyId === 'MCS') return {
+    title: 'Millennium Cohort Study: age-14 gambling questions',
+    description: 'Find age-14 gambling questions, study documentation and the UK Data Service access route for the Millennium Cohort Study.'
+  };
+  return null;
 }
 
 // Per-study description built only from fields that exist in datasets.json
@@ -303,10 +293,9 @@ function studyDescription(ds, studyId, dsName, stats) {
 // Point the canonical link and the og: tags at this specific study rather than
 // at the shared study.html shell. Creates the tags if the head lacks them.
 function setStudyMeta(ds, studyId, dsName, stats) {
-  const url = studyCanonicalUrl(studyId);
+  const url = SITE_URL + 'study.html?id=' + encodeURIComponent(studyId);
 
-  const pilot = studyPilotSpec(studyId);
-  const desc = pilot ? pilot.description : studyDescription(ds, studyId, dsName, stats).short;
+  const desc = studyDescription(ds, studyId, dsName, stats).short;
 
   function setTag(selector, attr, value) {
     let el = document.head.querySelector(selector);
@@ -325,9 +314,10 @@ function setStudyMeta(ds, studyId, dsName, stats) {
 
   setTag('link[rel="canonical"]', 'href', url);
   setTag('meta[property="og:url"]', 'content', url);
-  setTag('meta[property="og:title"]', 'content', pilot ? pilot.title : studyTitle(dsName));
+  setTag('meta[property="og:title"]', 'content', studyTitle(dsName));
   setTag('meta[property="og:description"]', 'content', desc);
-  setTag('meta[name="description"]', 'content', desc);
+  const copy = studySearchCopy(studyId);
+  setTag('meta[name="description"]', 'content', copy ? copy.description : desc);
 }
 
 // Google Dataset Search reads schema.org/Dataset markup. This catalogue does not
@@ -336,7 +326,7 @@ function setStudyMeta(ds, studyId, dsName, stats) {
 // conditionsOfAccess records the real access route rather than implying a
 // download. Fields absent from datasets.json are omitted, never guessed.
 function setStudyJsonLd(ds, studyId, dsName, stats) {
-  const url = studyCanonicalUrl(studyId);
+  const url = SITE_URL + 'study.html?id=' + encodeURIComponent(studyId);
   const raw = ds['Years covered'] || '';
 
   // "Years covered" is free text: "2006-2011", "2001-02, 2008", "2023-ongoing".
@@ -398,8 +388,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   mountChrome('');
 
   const params = new URLSearchParams(window.location.search);
-  const fixedStudyId = document.documentElement.dataset.studyId;
-  const studyId = fixedStudyId || params.get('id');
+  const studyId = params.get('id');
   if (!studyId) {
     document.getElementById('study-name').textContent = 'No dataset specified';
     return;
@@ -426,12 +415,13 @@ document.addEventListener('DOMContentLoaded', async function() {
   const dsName = ds['Dataset name'] || studyId;
 
   // Dynamic title (see studyTitle for the length rule)
-  document.title = studyPilotSpec(studyId)?.title || studyTitle(dsName);
+  const copy = studySearchCopy(studyId);
+  document.title = copy ? copy.title : studyTitle(dsName);
 
   // The static intro paragraph exists for crawlers and for visits without a
   // valid id; the per-study sections replace it.
   const intro = document.getElementById('study-intro');
-  if (intro && !fixedStudyId) intro.remove();
+  if (intro) intro.remove();
 
   // Hero: ID badge and name
   document.getElementById('study-hero-id').textContent = studyId;
@@ -452,9 +442,11 @@ document.addEventListener('DOMContentLoaded', async function() {
   // Per-study counts from precomputed stats
   const stats = (studyStats && studyStats[studyId]) || { variables: 0, gambling: 0, risk: 0, questionnaires: 0, sources: 0, measures: 0, named_measures: [] };
 
-  // The shared ?id= shell needs per-study tags after the data loads.
-  // Pilot pages have matching tags in the initial HTML; the two old ?id=
-  // URLs stay interactive and point to their pilot counterparts for indexing.
+  // Every dataset page shares this one file, so the static head describes none
+  // of them. Rewrite the canonical and social tags per study, otherwise every
+  // ?id= URL advertises the same generic metadata and search engines are free
+  // to treat them as one page. Note this only reaches crawlers that run JS.
+  // Called here, after stats is built, so the description can name measures.
   setStudyMeta(ds, studyId, dsName, stats);
   setStudyJsonLd(ds, studyId, dsName, stats);
   const studyQs = questionnaires ? questionnaires.filter(q => q['Dataset_ID'] === studyId) : [];
